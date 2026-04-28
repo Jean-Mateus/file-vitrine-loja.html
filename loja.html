@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sua Loja</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f5f5f5;
+}
+
+/* TOPO */
+header {
+  background: black;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* FILTROS */
+.filtros {
+  text-align: center;
+  margin: 20px;
+}
+
+.filtros button {
+  margin: 5px;
+  padding: 10px 15px;
+  border: none;
+  background: #333;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.filtros button:hover {
+  background: #555;
+}
+
+/* PRODUTOS */
+.produtos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  margin: 15px;
+  padding: 15px;
+  width: 220px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.preco {
+  font-weight: bold;
+}
+
+/* BOTÃO WHATS */
+.whats {
+  background: #25D366;
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.whats:hover {
+  background: #1ebe5d;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>👟 Sua Loja</h1>
+  <p>Escolha seu modelo e peça pelo WhatsApp</p>
+</header>
+
+<!-- CATEGORIAS -->
+<div class="filtros">
+  <button onclick="filtrar('todos')">Todos</button>
+  <button onclick="filtrar('bota')">Botas</button>
+  <button onclick="filtrar('sandalia')">Sandálias</button>
+  <button onclick="filtrar('chinelo')">Chinelos</button>
+</div>
+
+<!-- PRODUTOS -->
+<div class="produtos">
+
+  <!-- CHINELO -->
+  <div class="card" data-categoria="chinelo">
+    <img src="chinelo1.jpg.jpg">
+    <h3>Chinelo Feminino</h3>
+    <p>Confortável e estiloso</p>
+    <p class="preco">R$ 132,45</p>
+
+    <a href="https://wa.me/5516999938606?text=Olá,%20tenho%20interesse%20no%20Chinelo%20Feminino" target="_blank">
+      <button class="whats">Comprar no WhatsApp</button>
+    </a>
+  </div>
+
+  <!-- BOTA -->
+  <div class="card" data-categoria="bota">
+    <img src="bota1.jpg.jpg">
+    <h3>Bota Cano Alto</h3>
+    <p>Do 34 ao 39</p>
+    <p class="preco">R$ 250,00</p>
+
+    <a href="https://wa.me/5516999938606?text=Olá,%20tenho%20interesse%20na%20Bota%20Cano%20Alto" target="_blank">
+      <button class="whats">Comprar no WhatsApp</button>
+    </a>
+  </div>
+
+  <!-- SANDALIA -->
+  <div class="card" data-categoria="sandalia">
+    <img src="sandalia1.jpg.jpg">
+    <h3>Sandália Verão</h3>
+    <p>Leve e confortável</p>
+    <p class="preco">R$ 150,00</p>
+
+    <a href="https://wa.me/5516999938606?text=Olá,%20tenho%20interesse%20na%20Sandália%20Verão" target="_blank">
+      <button class="whats">Comprar no WhatsApp</button>
+    </a>
+  </div>
+
+</div>
+
+<script>
+function filtrar(categoria) {
+  let produtos = document.querySelectorAll('.card');
+
+  produtos.forEach(produto => {
+    if (categoria === 'todos') {
+      produto.style.display = 'block';
+    } else {
+      if (produto.getAttribute('data-categoria') === categoria) {
+        produto.style.display = 'block';
+      } else {
+        produto.style.display = 'none';
+      }
+    }
+  });
+}
+</script>
+
+</body>
+</html>
